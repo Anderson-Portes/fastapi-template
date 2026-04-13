@@ -5,10 +5,9 @@ from sqlmodel import create_engine, SQLModel, Session
 from app.modules.permissions.permissions_model import Permission
 from app.modules.role_permissions.role_permissions_model import RolePermission
 
-engine = create_engine(
-    settings.DB_URL,
-    connect_args={"check_same_thread": False},
-)
+DB_URL = f"postgresql+psycopg://{settings.DB_USER}:{settings.DB_PASSWORD}@{settings.DB_HOST}:{settings.DB_PORT}/{settings.DB_NAME}"
+
+engine = create_engine(DB_URL)
 
 
 def create_db_and_tables():
